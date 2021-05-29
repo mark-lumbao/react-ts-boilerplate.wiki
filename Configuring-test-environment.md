@@ -6,6 +6,8 @@
    ```
 2. ### Configure jest
    ```js
+   // jest.config.js
+
    module.exports = {
      clearMocks: true,
      coverageDirectory: 'coverage',
@@ -27,18 +29,18 @@
    };
    ```
 3. ### Enable jest in your **.eslintrc.js**
-   ```js
+   ```diff
    env: {
      browser: true,
      es2021: true,
-     jest: true, // <--- add this line
+   + jest: true,
    },
    ```
-4. Finally Add your test command in **package.json**
-   ```json
+4. ### Finally Add your test command in **package.json**
+   ```diff
    "scripts": {
      "build": "cross-env TS_NODE_PROJECT=\"webpack-tsconfig.json\" webpack --mode production",
      "start:dev": "cross-env TS_NODE_PROJECT=\"webpack-tsconfig.json\" webpack serve --hot --progress --mode development",
-     "test": "jest --verbose --colors"
+   + "test": "jest --verbose --colors"
    },
    ```
